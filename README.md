@@ -50,7 +50,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Open **http://127.0.0.1:5000** in your browser.
+Open *https://yatharth0101.pythonanywhere.com* in your browser.
 
 On first launch, `app.py` automatically creates `data/skillsync.db`, runs the schema, ensures all 8 badges exist, and seeds realistic demo accounts, sessions, rooms, projects, conversations, and reviews.
 
