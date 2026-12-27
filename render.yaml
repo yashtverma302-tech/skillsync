@@ -1,0 +1,20 @@
+# Render Blueprint for SkillSync (free web service, no domain needed).
+# Push this folder to a GitHub repo, then in Render: New + > Blueprint > pick the repo.
+services:
+  - type: web
+    name: skillsync
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 60
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      # Signs session cookies. Render generates a strong random value on first deploy.
+      - key: SKILLSYNC_SECRET
+        generateValue: true
+      # Sessions are HTTPS-only on Render (the app turns this on automatically when RENDER=true).
+      - key: SKILLSYNC_COOKIE_SECURE
+        value: "1"

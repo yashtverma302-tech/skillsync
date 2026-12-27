@@ -1,0 +1,5 @@
+# SkillSync runtime dependencies
+Flask>=3.0,<4.0
+# Gunicorn is used on Render / any Linux host. Skipped on Windows, where the app
+# runs with Flask's built-in server: `python app.py`
+gunicorn>=22.0; sys_platform != "win32"
